@@ -1,508 +1,425 @@
-# Proje Analiz ve Değerlendirme Raporu
+# Yuz Tespit Sistemi: Akademik Proje Raporu
 
-## 1. Problem Tanımı
+## Ozet
+Bu calismada Python ve OpenCV kullanilarak gelistirilmis moduler bir yuz tespit sistemi incelenmistir. Sistem; goruntu, video ve gercek zamanli webcam akislari uzerinde calisabilmekte; klasik goruntu isleme tabanli Haar Cascade yaklasimi ile derin ogrenme tabanli DNN (SSD + ResNet-10) yaklasimini ayni cati altinda karsilastirmali olarak sunmaktadir. Gelistirilen yapi, hem grafik arayuz (GUI) hem de komut satiri (CLI) uzerinden kullanilabilmekte; elde edilen ciktilar sure, FPS ve ortalama tespit sayisi gibi performans metrikleri ile raporlanabilmektedir. Projenin mevcut durumunda hiz acisindan Haar Cascade'in daha avantajli, tespit yogunlugu acisindan ise DNN tabanli yontemin daha guclu oldugu gozlenmistir. Bununla birlikte, sabit bir veri seti tanimi, etiketli dogrulama sonuclari ve ornek sonuc gorselleri eklenmesi halinde calisma akademik acidan daha guclu hale gelecektir.
 
-### Projenin amacı
-Bu projenin temel amacı, görüntü, video ve gerçek zamanlı webcam akışları üzerinde insan yüzlerini otomatik olarak tespit eden bir sistem geliştirmektir. Proje, yalnızca yüz tespiti yapmakla kalmayıp iki farklı yaklaşımı aynı sistem içinde sunarak bu yöntemlerin hız ve doğruluk açısından karşılaştırılmasını da hedeflemektedir.
-
-Projede iki ana yöntem bulunmaktadır:
-
-- **Haar Cascade**: Klasik, daha hafif ve hızlı çalışan yöntem
-- **DNN (SSD + ResNet-10)**: Daha modern, derin öğrenme tabanlı yöntem
-
-Bu yaklaşım sayesinde proje hem eğitim amaçlı hem de uygulamaya dönük bir karşılaştırma sistemi haline gelmiştir.
-
-### Çözülmek istenen problem
-Çözülmek istenen temel problem, farklı görsel kaynaklar üzerinde yüzlerin güvenilir ve yeterince hızlı bir şekilde tespit edilmesidir. Bu problem özellikle şu alt başlıklarda önemlidir:
-
-- Bir görüntü içindeki yüzlerin bulunması
-- Video akışında yüzlerin kare bazlı tespit edilmesi
-- Gerçek zamanlı kullanımda sistemin yeterli FPS ile çalışması
-- Farklı algoritmaların avantaj ve dezavantajlarının ölçülmesi
-
-Proje, klasik yöntem ile derin öğrenme tabanlı yöntemi aynı arayüzde sunarak "hangi durumda hangi algoritma daha uygun" sorusuna da cevap üretmektedir.
-
-### Uygulama alanı
-Bu proje aşağıdaki alanlarda kullanılabilecek bir temel sunmaktadır:
-
-- Güvenlik ve izleme sistemleri
-- Akıllı kamera uygulamaları
-- Yoklama / giriş kontrol sistemleri
-- İnsan-bilgisayar etkileşimi
-- Fotoğraf ve video ön işleme sistemleri
-- Akademik amaçlı görüntü işleme ve bilgisayarla görme çalışmaları
+**Anahtar Kelimeler:** yuz tespiti, OpenCV, Haar Cascade, DNN, SSD, ResNet, bilgisayarla gorme, performans analizi
 
 ---
 
-## 2. Kullanılan Yöntemler
+## Abstract
+This study analyzes a modular face detection system developed with Python and OpenCV. The system operates on images, videos, and real-time webcam streams, and compares a classical computer vision approach, Haar Cascade, with a deep learning based approach, DNN (SSD + ResNet-10), within the same architecture. The implementation supports both a graphical user interface (GUI) and a command-line interface (CLI), while reporting metrics such as inference time, FPS, and average detections per frame. Based on the currently available benchmark results, Haar Cascade provides a significant speed advantage, whereas the DNN-based method yields higher detection intensity. The study can be further strengthened academically by introducing a fixed dataset definition, labeled evaluation results, and real example outputs.
 
-### Kullanılan görüntü işleme teknikleri
-Projede iki farklı yüz tespit yaklaşımı kullanılmıştır:
+**Keywords:** face detection, OpenCV, Haar Cascade, DNN, SSD, ResNet, computer vision, benchmark analysis
 
-#### 2.1 Haar Cascade
-`core/haar_detector.py` dosyasında uygulanmıştır.
+---
 
-Bu yöntem, Viola-Jones yaklaşımına dayalı klasik bir yüz tespit yöntemidir. OpenCV'nin hazır sunduğu `haarcascade_frontalface_default.xml` modeli kullanılmaktadır.
+## Icindekiler
+1. Giris  
+2. Problem Tanimi ve Calismanin Amaci  
+3. Kullanilan Yontemler ve Teknolojiler  
+4. Veri Seti ve Deney Duzeni  
+5. Uygulama Asamalari  
+6. Deneysel Sonuclar  
+7. Tartisma  
+8. Sonuc ve Gelecek Calismalar  
+9. Kaynakca  
+10. Ekler  
 
-Kullanılan işlemler:
+---
 
-- BGR -> gri seviye dönüşümü
-- İsteğe bağlı histogram eşitleme
-- Çok ölçekli tarama (`detectMultiScale`)
-- Minimum komşu ve ölçek faktörü ile filtreleme
+## 1. Giris
+Bilgisayarla gorme alaninda yuz tespiti, guvenlik sistemlerinden insan-bilgisayar etkilesimine kadar pek cok uygulamanin temel bilesenlerinden biridir. Bu calismada amac, farkli kaynaklardan alinan goruntuler uzerinde insan yuzlerini otomatik olarak tespit eden bir sistem gelistirmek ve farkli yontemlerin performanslarini ayni altyapi uzerinde karsilastirmaktir.
 
-Avantajları:
+Incelenen proje, klasik ve modern iki farkli yuz tespit paradigmasini ayni sistem icerisinde bulusturmaktadir:
 
-- Hızlı çalışır
-- Düşük donanımda daha uygundur
-- Kurulumu kolaydır
+- Haar Cascade tabanli klasik yuz tespiti
+- OpenCV DNN modulu ile SSD + ResNet-10 tabanli derin ogrenme yaklasimi
 
-Dezavantajları:
+Bu durum projeyi yalnizca uygulama odakli degil, ayni zamanda egitsel ve karsilastirmali bir calisma haline getirmektedir.
 
-- Işık değişimlerine daha hassastır
-- Yüz açısı değiştiğinde performans düşebilir
-- Karmaşık sahnelerde yanlış/eksik tespit görülebilir
+---
 
-#### 2.2 DNN (SSD + ResNet-10)
-`core/dnn_detector.py` dosyasında uygulanmıştır.
+## 2. Problem Tanimi ve Calismanin Amaci
 
-Bu yöntem OpenCV DNN modülü ile Caffe formatındaki yüz tespit modelini kullanır:
+### 2.1 Problem tanimi
+Calismada ele alinan temel problem, farkli goruntu kaynaklarinda bulunan insan yuzlerinin yeterli hiz ve kabul edilebilir tespit basarisi ile bulunmasidir. Bu problem, ozellikle asagidaki senaryolarda on plana cikmaktadir:
 
+- Tek bir fotograf icerisindeki yuzlerin konumunun bulunmasi
+- Video akisi boyunca kare bazli yuz tespiti
+- Gercek zamanli kamera girdisinde yeterli FPS ile isleyebilme
+- Farkli algoritmalarin hiz-dogruluk dengesinin karsilastirilmasi
+
+### 2.2 Calismanin amaci
+Calismanin temel amaci, iki farkli yuz tespit yontemini ayni yazilim mimarisi icerisinde birlestirmek ve kullaniciya hem uygulama hem de performans analizi seviyesinde karsilastirma imkani sunmaktir.
+
+### 2.3 Uygulama alanlari
+Gelistirilen sistem asagidaki uygulama alanlarinda temel bir altyapi sunmaktadir:
+
+- guvenlik ve izleme sistemleri
+- giris kontrol ve yoklama uygulamalari
+- akilli kamera sistemleri
+- fotograf ve video on isleme hatlari
+- bilgisayarla gorme egitimi ve akademik calismalar
+
+---
+
+## 3. Kullanilan Yontemler ve Teknolojiler
+
+### 3.1 Genel sistem mimarisi
+Proje moduler bir yapiya sahiptir. Temel bilesenler su sekilde gruplanmistir:
+
+| Bilesen | Gorev |
+| --- | --- |
+| `core/` | tespit algoritmalari, sonuc modeli ve performans profilleme |
+| `gui/` | Tkinter tabanli masaustu arayuzu |
+| `utils/` | goruntu, video ve disa aktarma yardimcilari |
+| `tests/` | birim testleri |
+| `results/` | ozet performans ciktisi |
+| `docs/` | benchmark tablolari ve gorsel yer tutucular |
+
+### 3.2 Haar Cascade yontemi
+`core/haar_detector.py` dosyasinda gerceklestirilen bu yontem, Viola-Jones tabanli klasik bir yaklasimdir. OpenCV'nin `CascadeClassifier` yapisi ve `haarcascade_frontalface_default.xml` modeli kullanilmaktadir.
+
+#### Islem adimlari
+1. Girdi BGR formunda alinir.
+2. Goruntu gri seviyeye donusturulur.
+3. Gerekirse histogram esitleme uygulanir.
+4. `detectMultiScale` ile cok olcekli tarama yapilir.
+5. Tespit edilen kutular sonuc modeline aktarilir.
+
+#### Guclu yonleri
+- hizli calisma
+- dusuk donanima uygunluk
+- kurulum kolayligi
+
+#### Zayif yonleri
+- poz ve isik degisimlerine hassasiyet
+- zorlayici sahnelerde dusen dogruluk
+
+### 3.3 DNN (SSD + ResNet-10) yontemi
+`core/dnn_detector.py` dosyasinda gerceklestirilen bu yontem, OpenCV DNN modulu ile Caffe formatli bir yuz tespit modelini kullanmaktadir.
+
+Kullanilan model dosyalari:
 - `deploy.prototxt`
 - `res10_300x300_ssd_iter_140000.caffemodel`
 
-Kullanılan işlemler:
+#### Islem adimlari
+1. Girdi kareden `blobFromImage` ile ag girdisi hazirlanir.
+2. Ag girisine veri verilir.
+3. `forward()` ile cikarim yapilir.
+4. Guven skoru esigine gore sonuclar filtrelenir.
+5. Kutular orijinal goruntu boyutuna olceklenir.
+6. Sonuc modeli olusturulur.
 
-- Girdi görüntüsünden blob üretimi (`cv2.dnn.blobFromImage`)
-- SSD tabanlı ağ ile ileri besleme (`forward`)
-- Güven skoru eşiğine göre kutu filtreleme
-- Görüntü boyutuna göre bounding box ölçekleme
+#### Guclu yonleri
+- daha tutarli tespit performansi
+- guven skoru temelli filtreleme
+- zor sahnelerde goreli olarak daha iyi davrani
 
-Avantajları:
+#### Zayif yonleri
+- CPU uzerinde daha yuksek gecikme
+- model dosyasi bagimliligi
 
-- Haar Cascade'e göre daha yüksek doğruluk sağlar
-- Daha zor sahnelerde daha tutarlı sonuç verir
-- Güven skoru ile tespit kalitesi izlenebilir
+### 3.4 Kullanilan kutuphaneler ve araclar
 
-Dezavantajları:
+| Kutuphane / Arac | Kullanim amaci |
+| --- | --- |
+| Python 3 | ana programlama dili |
+| OpenCV | goruntu isleme, DNN, video okuma, cizim |
+| NumPy | dizi ve matris islemleri |
+| Matplotlib | benchmark grafigi ve FPS serisi |
+| Pillow | GUI uzerinde goruntu donusumu |
+| Tkinter | masaustu arayuzu |
+| Pytest | birim testleri |
 
-- Daha yüksek işlem maliyetine sahiptir
-- CPU üzerinde daha yavaş çalışır
-- Model dosyaları gerektirir
-
-### Algoritma adımları
-
-#### Ortak işlem akışı
-1. Kaynak seçilir:
-   - görüntü
-   - video
-   - webcam
-2. Kullanıcı algoritmayı seçer:
-   - Haar Cascade
-   - DNN
-   - Her ikisi
-3. Seçilen kare sisteme alınır
-4. İlgili dedektörler kareyi işler
-5. Tespit kutuları görüntü üzerine çizilir
-6. Çıkarım süresi ve yüz sayısı kaydedilir
-7. Sonuç GUI'de veya CLI çıktısında gösterilir
-8. İstatistikler, grafikler ve özet rapor üretilir
-
-#### Haar algoritma akışı
-1. Girdi görüntüsü alınır
-2. Gri seviyeye çevrilir
-3. Gerekirse histogram eşitleme uygulanır
-4. `detectMultiScale` ile yüz bölgeleri aranır
-5. Tespit edilen yüzler `(x, y, w, h)` formatında saklanır
-6. Sonuç `DetectionResult` nesnesine dönüştürülür
-
-#### DNN algoritma akışı
-1. Girdi görüntüsü alınır
-2. 300x300 giriş boyutuna uygun blob oluşturulur
-3. Ağın girişine verilir
-4. `forward()` ile çıkarım yapılır
-5. Güven skoru eşik altında kalan sonuçlar elenir
-6. Kalan kutular görüntü boyutuna uyarlanır
-7. Sonuç `DetectionResult` nesnesine dönüştürülür
-
-### Kullanılan kütüphaneler ve araçlar
-`requirements.txt` ve kod yapısına göre kullanılan temel teknolojiler:
-
-- **Python 3.x**
-- **OpenCV (`opencv-python`)**
-  - Haar Cascade
-  - DNN modülü
-  - görüntü/video okuma-yazma
-  - çizim ve ön işleme
-- **NumPy**
-  - görüntü matrisleri
-  - sayısal işlemler
-- **Matplotlib**
-  - performans karşılaştırma grafikleri
-  - FPS zaman serisi grafikleri
-- **Pillow**
-  - Tkinter arayüzünde görüntü gösterimi
-- **Tkinter**
-  - masaüstü GUI arayüzü
-- **Pytest**
-  - birim test altyapısı
-
-Araçlar ve yapı bileşenleri:
-
-- CLI tabanlı kullanım (`main.py`)
-- GUI tabanlı kullanım (`gui/app.py`)
-- Profilleme ve metrik motoru (`core/performance_profiler.py`)
-- Sonuç veri modeli (`core/result_model.py`)
-- Dışa aktarma araçları (`utils/export_utils.py`)
+### 3.5 Yazilim mimarisi acisindan degerlendirme
+Kod tabani; algilama, arayuz, profilleme ve disa aktarma sorumluluklarini ayri moduller halinde duzenlemektedir. Bu durum hem bakimi kolaylastirmakta hem de gelecekte yeni dedektorlerin eklenmesini kolay hale getirmektedir.
 
 ---
 
-## 3. Veri Seti
+## 4. Veri Seti ve Deney Duzeni
 
-### Veri setinin kaynağı
-Depo içinde sabitlenmiş bir veri seti klasörü bulunmamaktadır. Proje, tasarım olarak dışarıdan verilen kaynaklarla çalışacak biçimde geliştirilmiştir:
+### 4.1 Veri kaynagi
+Proje dogrudan depo icinde sabitlenmis bir veri seti ile gelmemektedir. Sistem genel amacli tasarlanmis olup su kaynaklarla calisabilmektedir:
 
-- Tekil görüntü dosyası
-- Video dosyası
-- Webcam akışı
-- Benchmark modunda klasör içindeki görüntüler
+- tekil goruntu dosyalari
+- video dosyalari
+- webcam akisi
+- benchmark modunda klasor bazli goruntu koleksiyonlari
 
-Bu nedenle mevcut proje, belirli bir gömülü veri setine bağlı olmaktan çok **genel amaçlı yüz tespit platformu** gibi davranmaktadır.
+Bu nedenle mevcut calisma, belirli bir akademik veri setine bagli olmaktan cok, genel amacli bir yuz tespit platformu olarak degerlendirilebilir.
 
-DNN modeli için kullanılan ön eğitimli yüz tespit ağı kaynakları:
+### 4.2 Veri seti boyutu
+`results/summary.txt` dosyasina dayali mevcut deney ciktisinda islenen veri miktari asagidaki gibidir:
 
-- OpenCV resmi örnek deposu: `deploy.prototxt`
-- OpenCV 3rd party modeli: `res10_300x300_ssd_iter_140000.caffemodel`
+| Algoritma | Islenen kare sayisi |
+| --- | ---: |
+| Haar Cascade | 715 |
+| DNN (SSD + ResNet) | 714 |
 
-### Veri seti boyutu
-Depodaki `results/summary.txt` dosyasına göre test/deney sürecinde yaklaşık aşağıdaki büyüklükte veri işlenmiştir:
+Bu degerler, sistemin en az bir video veya akis uzerinde test edildigini gostermektedir; ancak veri setinin kesin kaynagi, cesitliligi ve etiket durumu repo icinde ayrintili sekilde belgelenmemistir.
 
-- **Haar Cascade:** 715 frame
-- **DNN (SSD+ResNet):** 714 frame
+### 4.3 Veri seti acisindan mevcut eksikler
+Akademik bir rapor acisindan asagidaki eksikler tespit edilmistir:
 
-Bu bilgi, sistemin en az bir video/akış üzerinde performans değerlendirmesine tabi tutulduğunu göstermektedir. Ancak:
+- veri seti kaynagi acik degil
+- ornek giris goruntuleri yok
+- etiketli ground truth kutulari yok
+- precision, recall ve F1 sonuclari fiilen raporlanmamis
 
-- görüntülerin tam kaynağı,
-- kaç farklı video veya fotoğraf kullanıldığı,
-- veri çeşitliliği,
-- etiketli ground truth bilgisi
+### 4.4 Rapor icin gorsel yer tutucular
+Mevcut depoda gercek ekran goruntuleri bulunmadigi icin rapora gorsel yer tutucular eklenmistir. Bunlar daha sonra gercek ciktilarla degistirilebilir.
 
-repo içinde açık biçimde belgelenmemiştir.
+**Sekil 1.** Ornek giris goruntusu yer tutucusu  
+![Sekil 1 - Girdi Gorseli](docs/figures/input-placeholder.svg)
 
-### Veri örnekleri
-Repo içinde doğrudan veri örnekleri veya örnek giriş görselleri bulunmamaktadır. Bu nedenle rapor açısından mevcut durum şu şekildedir:
+**Sekil 2.** Haar Cascade sonucu yer tutucusu  
+![Sekil 2 - Haar Sonucu](docs/figures/output-haar-placeholder.svg)
 
-- **Mevcut:** Sonuç özeti (`results/summary.txt`)
-- **Eksik:** Örnek giriş görüntüleri
-- **Eksik:** Tespit sonrası çıktı görselleri
-- **Eksik:** Veri setine ait örnek ekran görüntüleri
+**Sekil 3.** DNN sonucu yer tutucusu  
+![Sekil 3 - DNN Sonucu](docs/figures/output-dnn-placeholder.svg)
 
-### Bu bölüme eklenmesi önerilenler
-Raporun daha güçlü olması için aşağıdakiler eklenebilir:
+**Sekil 4.** Karsilastirmali sonuc/grafik yer tutucusu  
+![Sekil 4 - Karsilastirma](docs/figures/comparison-placeholder.svg)
 
-1. `sample_inputs/` klasörü
-   - 3-5 adet örnek yüz görüntüsü
-   - farklı ışık, açı ve kişi sayısına sahip örnekler
-2. `sample_outputs/` klasörü
-   - Haar sonucu
-   - DNN sonucu
-   - karşılaştırmalı sonuç görselleri
-3. Veri kaynağı bilgisi
-   - Kullanıldıysa FDDB, WIDER FACE, LFW veya kişisel veri seti belirtilmeli
-4. Etiketli veri varsa
-   - precision / recall / F1 sonuçları gerçek anlamda hesaplanabilir
+### 4.5 Bu projeye eklenmesi onerilen veri duzeni
+Akademik bir teslim icin asagidaki yapinin eklenmesi tavsiye edilmektedir:
+
+- `sample_inputs/` klasorune 3-5 ornek giris goruntusu
+- `sample_outputs/` klasorune Haar ve DNN ciktilari
+- `dataset/README.md` benzeri bir veri tanim dosyasi
+- etiketli test alt kumesi
 
 ---
 
-## 4. Uygulama Aşamaları
+## 5. Uygulama Asamalari
 
-### Projenin adım adım çalışma süreci
+### 5.1 Calisma akisinin adimlari
+Sistemin genel is akisinin ozeti asagidaki gibidir:
 
-#### A. Başlatma
-- Kullanıcı `python main.py` ile GUI modunu başlatır
-- veya `python main.py --cli ...` ile komut satırından çalıştırır
+1. Kullanici kaynak turunu secer.
+2. Sistem ilgili goruntu, video veya webcam akisini alir.
+3. Kullanici algoritma secimini yapar.
+4. Kare secilen dedektor(ler)e gonderilir.
+5. Tespit kutulari goruntu uzerine cizilir.
+6. Tespit sonuclari `DetectionResult` nesnesine kaydedilir.
+7. `PerformanceProfiler` ile metrikler hesaplanir.
+8. Sonuc GUI veya CLI uzerinden kullaniciya sunulur.
+9. Ozet rapor, grafik ve CSV dosyalari disa aktarilabilir.
 
-#### B. Kaynak seçimi
-Sistem üç tür kaynağı destekler:
-
-- Görüntü dosyası
-- Video dosyası
-- Webcam
-
-#### C. Algoritma seçimi
-Kullanıcı GUI üzerinden veya CLI argümanları ile şu seçeneklerden birini belirler:
-
-- Haar Cascade
-- DNN (SSD+ResNet)
-- Her ikisi
-
-#### D. Tespit işlemi
-- Kare dedektöre gönderilir
-- Dedektör `DetectionResult` nesnesi üretir
-- Bounding box ve etiketler çizilir
-- Sonuçlar profiler'a kaydedilir
-
-#### E. Performans ölçümü
-Profiler şu verileri toplar:
-
-- çıkarım süresi
-- ortalama FPS
-- minimum / maksimum süre
-- standart sapma
-- ortalama tespit sayısı
-- varsa precision / recall / F1
-
-#### F. Sonuçların sunulması
-- GUI üzerinde anlık görsel sonuç
-- özet metrik paneli
-- `summary.txt`
-- `raw_metrics.csv`
-- `comparison.png`
-- `fps_series.png`
-
-### Blok diyagram / akış şeması
+### 5.2 Blok diyagram / akis semasi
 
 ```mermaid
 flowchart TD
-    A[Kullanici Kaynak Secer] --> B{Kaynak Turu}
-    B -->|Goruntu| C[Resim Oku]
-    B -->|Video| D[Video Karelerini Oku]
-    B -->|Webcam| E[Kamera Akisini Oku]
-
-    C --> F[Algoritma Secimi]
+    A[Kullanici kaynak secer] --> B{Kaynak tipi}
+    B -->|Goruntu| C[Goruntu oku]
+    B -->|Video| D[Video karelerini oku]
+    B -->|Webcam| E[Kamera akisini oku]
+    C --> F[Algoritma secimi]
     D --> F
     E --> F
-
-    F -->|Haar| G[Haar Cascade Tespiti]
-    F -->|DNN| H[DNN SSD ResNet Tespiti]
-    F -->|Her Ikisi| I[Paralel Karsilastirma]
-
-    G --> J[Bounding Box Ciz]
+    F -->|Haar| G[Haar Cascade]
+    F -->|DNN| H[DNN SSD + ResNet]
+    F -->|Her ikisi| I[Paralel karsilastirma]
+    G --> J[Bounding box ciz]
     H --> J
     I --> J
-
-    J --> K[Profiler Kaydi]
-    K --> L[Metrikler ve Grafikler]
-    L --> M[GUI veya CLI Sonucu]
+    J --> K[Profiler kaydi]
+    K --> L[Metrik ve grafik uretimi]
+    L --> M[GUI / CLI ciktilari]
 ```
 
+### 5.3 Uygulama asamalari tablosu
+
+| Asama | Aciklama | Cikti |
+| --- | --- | --- |
+| Baslatma | GUI veya CLI acilir | uygulama ortami |
+| Kaynak secimi | goruntu, video veya webcam secilir | girdi kaynagi |
+| Algoritma secimi | Haar, DNN veya her ikisi belirlenir | isleme plani |
+| Tespit | kare bazli yuz tespiti uygulanir | bounding box'lar |
+| Gorsellestirme | kutular ve etiketler cizilir | anotasyonlu goruntu |
+| Profilleme | sure ve tespit sayisi kaydedilir | performans kaydi |
+| Raporlama | TXT, CSV, PNG ciktisi uretilir | deneysel rapor |
+
 ---
 
-## 5. Deneysel Sonuçlar
+## 6. Deneysel Sonuclar
 
-### Çalışan sistem çıktıları
-`results/summary.txt` dosyasında yer alan performans çıktıları:
+### 6.1 Mevcut benchmark verileri
+Depoda bulunan `results/summary.txt` dosyasina gore elde edilen sonuclar Tablo 1'de sunulmaktadir.
 
-#### Haar Cascade
-- Frame sayısı: **715**
-- Ortalama süre: **9.9108 ms**
-- Min / Max süre: **1.8402 / 33.1229 ms**
-- Standart sapma: **6.5447 ms**
-- Ortalama FPS: **100.9005**
-- Ortalama tespit sayısı: **0.6965**
+**Tablo 1.** Haar Cascade ve DNN yontemlerinin performans karsilastirmasi
 
-#### DNN (SSD+ResNet)
-- Frame sayısı: **714**
-- Ortalama süre: **28.6583 ms**
-- Min / Max süre: **20.755 / 62.2385 ms**
-- Standart sapma: **8.6124 ms**
-- Ortalama FPS: **34.8939**
-- Ortalama tespit sayısı: **0.8852**
+| Metrik | Haar Cascade | DNN (SSD + ResNet) |
+| --- | ---: | ---: |
+| Kare sayisi | 715 | 714 |
+| Ortalama sure (ms) | 9.9108 | 28.6583 |
+| Minimum sure (ms) | 1.8402 | 20.7550 |
+| Maksimum sure (ms) | 33.1229 | 62.2385 |
+| Standart sapma (ms) | 6.5447 | 8.6124 |
+| Ortalama FPS | 100.9005 | 34.8939 |
+| Ortalama tespit sayisi | 0.6965 | 0.8852 |
 
-### Sonuçların yorumlanması
-Bu değerlere göre:
+### 6.2 Nicel yorum
+Mevcut sonuclara gore:
 
-- **Haar Cascade**, hız bakımından belirgin biçimde daha avantajlıdır.
-- **DNN**, kare başına daha fazla yüz tespiti yapmış görünmektedir.
-- DNN'in ortalama tespit sayısının daha yüksek olması, bazı sahnelerde daha duyarlı olduğunu düşündürmektedir.
-- Gerçek zamanlı düşük donanım hedefleniyorsa Haar tercih edilebilir.
-- Daha kaliteli ve kararlı tespit için DNN daha uygun görünmektedir.
+- Haar Cascade, DNN yontemine gore yaklasik **2.89 kat daha hizli** calismistir.
+- DNN yontemi, ortalama tespit sayisinda Haar'a gore yaklasik **%27.09 daha yuksek** deger uretmistir.
 
-### Örnek sonuç görüntüleri
-Depo içinde doğrudan örnek çıktı görselleri görünmemektedir. Kod yapısından aşağıdaki çıktılar üretilebilmektedir:
+Bu bulgular, klasik hiz-dogruluk dengesiyle uyumludur. Haar Cascade hiz odakli kullanimlar icin uygunken, DNN tabanli yontem daha istikrarli tespit kalitesi sunma potansiyeline sahiptir.
 
-- anotasyonlu sonuç görüntüsü
-- performans karşılaştırma grafiği
-- FPS zaman serisi grafiği
+### 6.3 Benchmark tablosu ve sunum dosyasi
+Raporu desteklemek uzere benchmark ozeti ayrica asagidaki dosyada verilmistir:
 
-Raporu güçlendirmek için şunlar eklenmelidir:
+- `docs/benchmark_table.md`
 
-- bir yüz bulunan örnek sonuç
-- çoklu yüz bulunan örnek sonuç
-- zorlu ışık koşulunda sonuç
-- Haar ve DNN çıktılarının yan yana görsel karşılaştırması
+### 6.4 Performans grafikleri
+Kod yapisina gore sistem asagidaki ciktilari uretebilmektedir:
 
-### Varsa performans metrikleri
-Projede yalnızca süre ve FPS değil, altyapı olarak aşağıdaki metrikler de desteklenmektedir:
+- `comparison.png`
+- `fps_series.png`
+- `raw_metrics.csv`
+- `summary.txt`
 
-- Precision
-- Recall
+Ancak bu dosyalarin kendileri depoda mevcut degildir. Bu nedenle raporda grafik gorselleri icin yer tutucu kullanilmistir.
+
+### 6.5 Dogruluk metrikleri
+`core/performance_profiler.py` dosyasinda su metrikleri hesaplayabilecek altyapi mevcuttur:
+
+- IoU
+- precision
+- recall
 - F1-score
-- IoU tabanlı eşleştirme
 
-Bu özellikler `core/performance_profiler.py` içinde yer almaktadır. Ancak repo içinde ground truth veri bulunmadığından bu metriklerin gerçek deney sonuçları henüz raporlanmamıştır.
-
----
-
-## 6. Sonuç ve Yorum
-
-### Elde edilen sonuçların değerlendirilmesi
-Proje teknik olarak başarılı bir yüz tespit sistemi sunmaktadır. Özellikle şu yönleri dikkat çekicidir:
-
-- Hem klasik hem modern yöntem aynı projede birleştirilmiş
-- GUI ve CLI desteği bulunuyor
-- Performans karşılaştırması yapılabiliyor
-- Kod modüler biçimde organize edilmiş
-- Sonuçlar dışa aktarılabiliyor
-- Test dosyaları mevcut
-
-Bu haliyle proje, ders projesi, bitirme projesi veya bilgisayarla görmeye giriş seviyesi bir akademik çalışma için iyi bir temel oluşturmaktadır.
-
-### Sistemin güçlü yönleri
-1. **Modüler mimari**
-   - `core`, `gui`, `utils`, `tests` ayrımı temiz yapılmış
-2. **İki algoritmanın birlikte sunulması**
-   - karşılaştırmalı analiz için değerlidir
-3. **GUI desteği**
-   - teknik olmayan kullanıcılar için erişilebilirlik sağlar
-4. **CLI desteği**
-   - otomasyon ve benchmark kullanımına uygundur
-5. **Performans profilleme altyapısı**
-   - grafik, CSV ve özet rapor üretimi önemli bir artıdır
-6. **Test altyapısı**
-   - temel birim testleri mevcut
-
-### Sistemin zayıf yönleri
-1. **Sabit ve belgelenmiş veri seti yok**
-   - akademik raporlama açısından eksiklik oluşturur
-2. **Örnek çıktı görselleri repo içinde yer almıyor**
-   - sonuçların görsel sunumu zayıf kalıyor
-3. **Ground truth tabanlı doğruluk raporu eksik**
-   - precision/recall/F1 pratikte kullanılmamış
-4. **Yüz tespiti ile sınırlı**
-   - yüz tanıma, takip, yaş/cinsiyet gibi üst seviye işlevler yok
-5. **Model çeşitliliği sınırlı**
-   - yalnızca Haar ve tek bir DNN modeli karşılaştırılıyor
-
-### Gelecekte yapılabilecek geliştirmeler
-
-#### Teknik geliştirmeler
-- MTCNN, RetinaFace, YOLO tabanlı yüz dedektörleri eklenebilir
-- GPU hızlandırmalı çalıştırma daha aktif hale getirilebilir
-- Batch benchmark altyapısı genişletilebilir
-- Video çıktısını işlenmiş biçimde kaydetme özelliği eklenebilir
-- NMS (Non-Maximum Suppression) gibi ek filtreleme uygulanabilir
-
-#### Akademik / raporlama geliştirmeleri
-- Sabit bir veri seti seçilip detaylı deney tablosu oluşturulabilir
-- Precision / Recall / F1 skorları gerçek etiketlerle hesaplanabilir
-- Confusion benzeri özet tablolar eklenebilir
-- Haar ve DNN için farklı eşik değerlerinin etkisi karşılaştırılabilir
-
-#### Ürünleştirme geliştirmeleri
-- Yüz takibi (tracking) eklenebilir
-- Yüz tanıma modülü eklenebilir
-- Kayıtlı kişi veritabanı entegrasyonu yapılabilir
-- Web arayüzü veya mobil arayüz geliştirilebilir
-- Docker desteği ve tek komutla kurulum eklenebilir
-
-### Bu projeye doğrudan eklenebilecek öneriler
-Kısa vadede en faydalı eklentiler:
-
-1. `dataset/README.md`
-   - kullanılan veri setinin kaynağı ve boyutu
-2. `results/` içine örnek çıktı görselleri
-3. `docs/flowchart.png` veya `mermaid` görselleştirmesi
-4. gerçek doğruluk ölçümü için etiketli test seti
-5. `comparison.png` ve `fps_series.png` dosyalarının örnek çıktıları
-6. benchmark sonuçlarını tablo halinde veren ek bir markdown raporu
+Bununla birlikte, etiketli veri bulunmadigindan bu metrikler mevcut deney sonuclarinda kullanilmamistir.
 
 ---
 
-## 7. Kaynakça
+## 7. Tartisma
 
-### Kullanılan makaleler / yöntemsel arka plan
+### 7.1 Guclu yonler
+Mevcut proje su acilardan gucludur:
+
+1. Moduler yazilim mimarisi
+2. Iki farkli algoritmanin ayni sistemde karsilastirilmasi
+3. GUI ve CLI desteginin birlikte sunulmasi
+4. Performans profilleme altyapisinin varligi
+5. Birim testlerinin bulunmasi
+6. Sonuc disa aktarma mekanizmalarinin mevcudiyeti
+
+### 7.2 Zayif yonler
+Mevcut proje su alanlarda gelistirilmeye aciktir:
+
+1. Belgelenmis sabit veri setinin bulunmamasi
+2. Gercek ornek cikti gorsellerinin eksikligi
+3. Etiketli dogruluk degerlendirmesinin olmayisi
+4. Sadece iki yuz tespit yontemi ile sinirli olmasi
+5. Sunum/tez teslimi icin gerekli gorsel ve tablo setinin tam olmamasi
+
+### 7.3 Akademik acidan degerlendirme
+Proje, ders veya bitirme projesi seviyesinde teknik olarak yeterli bir temel sunmaktadir. Ancak tez veya akademik rapor seviyesinde daha guclu bir sunum icin asagidaki unsurlarin eklenmesi onemlidir:
+
+- veri seti tanimi
+- deney duzeni
+- tekrarlanabilir benchmark kosullari
+- gercek gorsel sonuc ornekleri
+- dogruluk metrikleri
+
+---
+
+## 8. Sonuc ve Gelecek Calismalar
+
+### 8.1 Sonuc
+Bu calismada incelenen yuz tespit sistemi, klasik ve derin ogrenme tabanli yaklasimlari ayni uygulama ortaminda birlestirerek hem pratik kullanim hem de karsilastirmali analiz acisindan faydali bir altyapi sunmaktadir. Mevcut benchmark sonuclarina gore Haar Cascade hiz acisindan, DNN ise tespit yogunlugu acisindan daha avantajli gorunmektedir.
+
+### 8.2 Gelecek calismalar
+Sistemin gelistirilmesi icin asagidaki oneriler sunulabilir:
+
+#### Teknik gelistirmeler
+- MTCNN, RetinaFace veya YOLO tabanli dedektorlerin eklenmesi
+- GPU destekli benchmark sonuclarinin dahil edilmesi
+- islenmis video kaydi ozelliginin eklenmesi
+- daha gelismis filtreleme ve takip modullerinin eklenmesi
+
+#### Akademik gelistirmeler
+- sabit veri seti secilmesi ve belgelenmesi
+- precision, recall ve F1 skorlarinin gercek etiketlerle hesaplanmasi
+- farkli parametre ayarlarinin etkisinin tablolasmasi
+- grafik ve ornek cikti ekran goruntulerinin eklenmesi
+
+#### Urunlestirme gelistirmeleri
+- yuz tanima entegrasyonu
+- takip modulu
+- web arayuzu
+- Docker tabanli dagitim
+
+---
+
+## 9. Kaynakca
+
 1. Viola, P., Jones, M.  
-   **Rapid Object Detection using a Boosted Cascade of Simple Features**
+   *Rapid Object Detection using a Boosted Cascade of Simple Features.*
 
-2. SSD temelli yüz tespit yaklaşımı  
-   OpenCV DNN örnek yüz dedektörü kaynakları
+2. OpenCV Documentation  
+   https://opencv.org/  
+   https://docs.opencv.org/
 
-3. ResNet tabanlı derin öğrenme mimarileri
+3. OpenCV DNN Module Documentation  
+   https://docs.opencv.org/master/d6/d0f/group__dnn.html
 
-### Web kaynakları
-- OpenCV resmi dokümantasyonu: https://opencv.org/
-- OpenCV CascadeClassifier dokümantasyonu:
-  https://docs.opencv.org/
-- OpenCV DNN modülü:
-  https://docs.opencv.org/master/d6/d0f/group__dnn.html
+4. OpenCV face detector prototxt  
+   https://raw.githubusercontent.com/opencv/opencv/master/samples/dnn/face_detector/deploy.prototxt
 
-### Veri seti / model linkleri
-- DNN `deploy.prototxt`:
-  https://raw.githubusercontent.com/opencv/opencv/master/samples/dnn/face_detector/deploy.prototxt
-- DNN `res10_300x300_ssd_iter_140000.caffemodel`:
-  https://github.com/opencv/opencv_3rdparty/raw/dnn_samples_face_detector_20170830/res10_300x300_ssd_iter_140000.caffemodel
+5. OpenCV 3rd party face detector model  
+   https://github.com/opencv/opencv_3rdparty/raw/dnn_samples_face_detector_20170830/res10_300x300_ssd_iter_140000.caffemodel
 
-Önerilen veri setleri:
-
-- FDDB: http://vis-www.cs.umass.edu/fddb/
-- WIDER FACE: http://shuoyang1213.me/WIDERFACE/
-- LFW: http://vis-www.cs.umass.edu/lfw/
+6. Onerilen veri setleri  
+   FDDB: http://vis-www.cs.umass.edu/fddb/  
+   WIDER FACE: http://shuoyang1213.me/WIDERFACE/  
+   LFW: http://vis-www.cs.umass.edu/lfw/
 
 ---
 
-## 8. Ekler
+## 10. Ekler
 
-### Kod bağlantısı
-Git deposu:
-
+### Ek A. Kod baglantisi
 - https://github.com/reycodeart/face_detection_system
 
-### Çalıştırma talimatı
+### Ek B. Calistirma talimati
 
 #### Kurulum
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 #### GUI modu
 ```bash
-python main.py
+python3 main.py
 ```
 
-#### CLI - görüntü
+#### CLI - goruntu
 ```bash
-python main.py --cli --mode image --source ornek.jpg --algo both
+python3 main.py --cli --mode image --source ornek.jpg --algo both
 ```
 
 #### CLI - video
 ```bash
-python main.py --cli --mode video --source ornek.mp4 --algo dnn
+python3 main.py --cli --mode video --source ornek.mp4 --algo dnn
 ```
 
 #### CLI - benchmark
 ```bash
-python main.py --cli --mode benchmark --source images/ --algo both
+python3 main.py --cli --mode benchmark --source images/ --algo both
 ```
 
-### Parametreler
-- `--algo`: `haar`, `dnn`, `both`
-- `--output`: çıktı klasörü
-- `--max_frames`: video modunda işlenecek maksimum kare sayısı
-- `--dnn_conf`: DNN güven eşiği
-- `--haar_scale`: Haar ölçek faktörü
-- `--haar_neigh`: Haar minimum komşu değeri
+### Ek C. Raporu guclendirmek icin eklenmis dosyalar
+- `docs/benchmark_table.md`
+- `docs/figures/`
+- `sample_inputs/README.md`
+- `sample_outputs/README.md`
 
 ---
 
-## Genel Değerlendirme
-
-Bu proje, yüz tespiti konusunda hem uygulamalı hem karşılaştırmalı bir çalışma ortaya koymaktadır. En güçlü tarafı, yalnızca bir dedektör sunmak yerine iki farklı yaklaşımı aynı çatı altında karşılaştırılabilir hale getirmesidir. Raporlama açısından en önemli eksik ise veri seti tanımının, örnek çıktı görsellerinin ve etiketli doğruluk analizinin repo içinde tam olarak belgelenmemiş olmasıdır.
-
-Eğer bu proje bir ders ya da sunum için teslim edilecekse, bu rapora ek olarak aşağıdaki üç unsur mutlaka hazırlanmalıdır:
-
-1. Örnek giriş ve çıkış görselleri
-2. Kullanılan veri setinin net tanımı
-3. Karşılaştırmalı sonuç tablosu ve grafik ekran görüntüleri
-
-Bu üç ekleme ile proje raporu çok daha profesyonel ve tamamlanmış bir hale gelecektir.
+## Genel Degerlendirme
+Bu rapor, projenin mevcut teknik yapisini akademik sunuma daha uygun hale getirmek amaciyla yeniden duzenlenmistir. Mevcut durumda sistem, hem uygulama hem de benchmark bakimindan anlamli bir temel sunmaktadir. Bununla birlikte, gercek gorseller, veri seti tanimi ve etiketli dogruluk sonuclari eklendiginde calisma cok daha guclu bir tez veya proje raporu niteligine kavusacaktir.

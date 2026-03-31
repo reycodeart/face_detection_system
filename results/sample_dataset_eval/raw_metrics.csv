@@ -1,0 +1,7 @@
+algorithm,frame_index,inference_time_ms,num_detections,timestamp
+Haar Cascade,0,484.4151,2,1774982873.903126
+Haar Cascade,1,526.9188,3,1774982874.527691
+Haar Cascade,2,6.4173,0,1774982874.552058
+DNN (SSD+ResNet),0,46.0181,1,1774982873.970921
+DNN (SSD+ResNet),1,14.2541,1,1774982874.544046
+DNN (SSD+ResNet),2,13.7074,1,1774982874.566456

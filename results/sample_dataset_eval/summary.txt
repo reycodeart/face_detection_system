@@ -1,0 +1,27 @@
+=======================================================
+  YÜZ TESPİT SİSTEMİ — PERFORMANS RAPORU
+=======================================================
+
+  [Haar Cascade]
+    Frame Sayısı    : 3
+    Ort. Süre (ms)  : 339.2504
+    Min / Max (ms)  : 6.4173 / 526.9188
+    Std Sapma (ms)  : 235.9873
+    Ort. FPS        : 2.9477
+    Ort. Tespit     : 1.6667
+    Precision       : 0.4
+    Recall          : 0.6667
+    F1-Score        : 0.5
+
+  [DNN (SSD+ResNet)]
+    Frame Sayısı    : 3
+    Ort. Süre (ms)  : 24.6599
+    Min / Max (ms)  : 13.7074 / 46.0181
+    Std Sapma (ms)  : 15.1042
+    Ort. FPS        : 40.5517
+    Ort. Tespit     : 1.0
+    Precision       : 1.0
+    Recall          : 1.0
+    F1-Score        : 1.0
+
+=======================================================

@@ -54,10 +54,23 @@ face_detection_system/
 │   └── widgets/
 │       ├── algorithm_selector.py
 │       └── threshold_slider.py
+├── dataset/
+│   └── sample_faces/
+│       ├── images/
+│       ├── labels/
+│       │   └── annotations.json
+│       └── README.md
 ├── models/
 │   └── deploy.prototxt
 ├── results/
-│   └── summary.txt
+│   ├── summary.txt
+│   └── sample_dataset_eval/
+│       ├── comparison.png
+│       ├── evaluation_summary.json
+│       ├── evaluation_summary.md
+│       ├── fps_series.png
+│       ├── raw_metrics.csv
+│       └── summary.txt
 ├── tests/
 │   ├── test_dnn_detector.py
 │   ├── test_haar_detector.py
@@ -74,9 +87,18 @@ face_detection_system/
 │       ├── output-dnn-placeholder.svg
 │       └── output-haar-placeholder.svg
 ├── sample_inputs/
-│   └── README.md
+│   ├── README.md
+│   ├── portrait_01.jpg
+│   ├── portrait_02.jpg
+│   └── portrait_03.jpg
 ├── sample_outputs/
-│   └── README.md
+│   ├── README.md
+│   ├── dnn-portrait_01.jpg
+│   ├── dnn-portrait_02.jpg
+│   ├── dnn-portrait_03.jpg
+│   ├── haar-portrait_01.jpg
+│   ├── haar-portrait_02.jpg
+│   └── haar-portrait_03.jpg
 ├── PROJE_RAPORU.md
 ├── README.md
 ├── main.py
@@ -149,6 +171,15 @@ python3 main.py --cli --mode video --source example.mp4 --algo dnn
 python3 main.py --cli --mode benchmark --source images/ --algo both
 ```
 
+#### Benchmark mode with labeled evaluation
+```bash
+python3 main.py --cli --mode benchmark \
+  --source dataset/sample_faces/images \
+  --gt dataset/sample_faces/labels/annotations.json \
+  --algo both \
+  --output results/sample_dataset_eval
+```
+
 ### 5.3 CLI parameters
 
 | Parameter | Description |
@@ -159,6 +190,8 @@ python3 main.py --cli --mode benchmark --source images/ --algo both
 | `--dnn_conf` | DNN confidence threshold |
 | `--haar_scale` | Haar scale factor |
 | `--haar_neigh` | Haar minimum neighbors |
+| `--gt` | ground-truth annotation JSON for labeled evaluation |
+| `--iou_thr` | IoU threshold for precision / recall / F1 matching |
 
 ---
 
@@ -191,6 +224,7 @@ For a more presentation-friendly version, see:
 ### Main documents
 - `PROJE_RAPORU.md`: academic style project report in Turkish
 - `docs/benchmark_table.md`: benchmark-focused summary table
+- `dataset/sample_faces/README.md`: sample dataset definition and labeling notes
 - `sample_inputs/README.md`: sample input asset guide
 - `sample_outputs/README.md`: sample output asset guide
 
@@ -198,12 +232,68 @@ For a more presentation-friendly version, see:
 If the project will be submitted as a course or thesis-style project, the following order is recommended:
 1. Use `README.md` for repository navigation and setup.
 2. Use `PROJE_RAPORU.md` as the main project report.
-3. Replace placeholder images in `docs/figures/` with real screenshots.
-4. Add 3-5 actual example inputs and outputs under `sample_inputs/` and `sample_outputs/`.
+3. Use the included `dataset/sample_faces/` set for a reproducible labeled evaluation.
+4. Replace placeholder images in `docs/figures/` with your own screenshots if needed.
+5. Extend `sample_inputs/` and `sample_outputs/` with more scenarios.
 
 ---
 
-## 8. Visual Placeholders
+## 8. Labeled Evaluation Dataset
+
+The repository now includes a small real sample dataset with annotations:
+
+- `dataset/sample_faces/images/`
+- `dataset/sample_faces/labels/annotations.json`
+- `dataset/sample_faces/README.md`
+
+This dataset contains three real portrait images with manually defined face bounding boxes.
+
+### Labeled evaluation results
+
+The benchmark on this labeled dataset produced the following results:
+
+| Algorithm | Precision | Recall | F1-Score |
+| --- | ---: | ---: | ---: |
+| Haar Cascade | 0.4000 | 0.6667 | 0.5000 |
+| DNN (SSD + ResNet) | 1.0000 | 1.0000 | 1.0000 |
+
+### Output files produced by evaluation
+
+- `results/sample_dataset_eval/summary.txt`
+- `results/sample_dataset_eval/evaluation_summary.md`
+- `results/sample_dataset_eval/evaluation_summary.json`
+- `results/sample_dataset_eval/comparison.png`
+- `results/sample_dataset_eval/fps_series.png`
+- `results/sample_dataset_eval/raw_metrics.csv`
+
+---
+
+## 9. Real Example Inputs and Outputs
+
+### Sample input images
+
+Real sample inputs are included in:
+
+- `sample_inputs/portrait_01.jpg`
+- `sample_inputs/portrait_02.jpg`
+- `sample_inputs/portrait_03.jpg`
+
+### Sample output images
+
+Annotated outputs are included in:
+
+- `sample_outputs/haar-portrait_01.jpg`
+- `sample_outputs/haar-portrait_02.jpg`
+- `sample_outputs/haar-portrait_03.jpg`
+- `sample_outputs/dnn-portrait_01.jpg`
+- `sample_outputs/dnn-portrait_02.jpg`
+- `sample_outputs/dnn-portrait_03.jpg`
+
+These output files were generated directly from the current implementation.
+
+---
+
+## 10. Visual Placeholders
 
 The repository now contains visual placeholders that can be replaced with real project screenshots.
 
@@ -223,7 +313,21 @@ These images are intentionally placeholders so the report and README can keep a 
 
 ---
 
-## 9. What Can Be Added Next
+## 11. GUI Behavior Update
+
+After the latest update, the GUI now exports and opens the comparison chart automatically after image analysis and when video/webcam processing finishes.
+
+Generated GUI outputs:
+- `results/comparison.png`
+- `results/fps_series.png`
+- `results/summary.txt`
+- `results/raw_metrics.csv`
+
+This means the comparison graph is now visible on screen immediately after analysis, instead of requiring a separate manual step.
+
+---
+
+## 12. What Can Be Added Next
 
 The following improvements would strengthen the project academically and technically:
 
@@ -241,7 +345,7 @@ The following improvements would strengthen the project academically and technic
 
 ---
 
-## 10. Repository Link
+## 13. Repository Link
 
 GitHub repository:
 

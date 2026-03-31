@@ -1,7 +1,7 @@
 # Yuz Tespit Sistemi: Akademik Proje Raporu
 
 ## Ozet
-Bu calismada Python ve OpenCV kullanilarak gelistirilmis moduler bir yuz tespit sistemi incelenmistir. Sistem; goruntu, video ve gercek zamanli webcam akislari uzerinde calisabilmekte; klasik goruntu isleme tabanli Haar Cascade yaklasimi ile derin ogrenme tabanli DNN (SSD + ResNet-10) yaklasimini ayni cati altinda karsilastirmali olarak sunmaktadir. Gelistirilen yapi, hem grafik arayuz (GUI) hem de komut satiri (CLI) uzerinden kullanilabilmekte; elde edilen ciktilar sure, FPS ve ortalama tespit sayisi gibi performans metrikleri ile raporlanabilmektedir. Projenin mevcut durumunda hiz acisindan Haar Cascade'in daha avantajli, tespit yogunlugu acisindan ise DNN tabanli yontemin daha guclu oldugu gozlenmistir. Bununla birlikte, sabit bir veri seti tanimi, etiketli dogrulama sonuclari ve ornek sonuc gorselleri eklenmesi halinde calisma akademik acidan daha guclu hale gelecektir.
+Bu calismada Python ve OpenCV kullanilarak gelistirilmis moduler bir yuz tespit sistemi incelenmistir. Sistem; goruntu, video ve gercek zamanli webcam akislari uzerinde calisabilmekte; klasik goruntu isleme tabanli Haar Cascade yaklasimi ile derin ogrenme tabanli DNN (SSD + ResNet-10) yaklasimini ayni cati altinda karsilastirmali olarak sunmaktadir. Gelistirilen yapi, hem grafik arayuz (GUI) hem de komut satiri (CLI) uzerinden kullanilabilmekte; elde edilen ciktilar sure, FPS ve ortalama tespit sayisi gibi performans metrikleri ile raporlanabilmektedir. Bu guncel surumde, projeye kucuk ama gercek bir ornek veri kumesi, etiketli ground-truth kutulari, ornek giris/cikis gorselleri ve precision/recall/F1 tabanli dogruluk degerlendirmesi eklenmistir. Ayrica GUI akisinda analiz tamamlandiginda karsilastirma grafiginin otomatik olarak gosterilmesi saglanmistir.
 
 **Anahtar Kelimeler:** yuz tespiti, OpenCV, Haar Cascade, DNN, SSD, ResNet, bilgisayarla gorme, performans analizi
 
@@ -141,7 +141,15 @@ Kod tabani; algilama, arayuz, profilleme ve disa aktarma sorumluluklarini ayri m
 ## 4. Veri Seti ve Deney Duzeni
 
 ### 4.1 Veri kaynagi
-Proje dogrudan depo icinde sabitlenmis bir veri seti ile gelmemektedir. Sistem genel amacli tasarlanmis olup su kaynaklarla calisabilmektedir:
+Proje genel amacli tasarlanmis olup tekil goruntu, video, webcam ve benchmark klasoru ile calisabilmektedir. Buna ek olarak bu guncellemede repo icine kucuk bir ornek veri kumesi dahil edilmistir:
+
+- `dataset/sample_faces/images/`
+- `dataset/sample_faces/labels/annotations.json`
+- `dataset/sample_faces/README.md`
+
+Bu ornek veri kumesi, acik erisimli portre gorsellerinden olusmakta ve her goruntu icin manuel ground-truth bounding box tanimi icermektedir.
+
+Sistem halen asagidaki kaynaklarla da calisabilmektedir:
 
 - tekil goruntu dosyalari
 - video dosyalari
@@ -151,45 +159,70 @@ Proje dogrudan depo icinde sabitlenmis bir veri seti ile gelmemektedir. Sistem g
 Bu nedenle mevcut calisma, belirli bir akademik veri setine bagli olmaktan cok, genel amacli bir yuz tespit platformu olarak degerlendirilebilir.
 
 ### 4.2 Veri seti boyutu
-`results/summary.txt` dosyasina dayali mevcut deney ciktisinda islenen veri miktari asagidaki gibidir:
+Projede iki farkli veri durumu bulunmaktadir:
+
+1. Daha once elde edilmis genel benchmark sonucu (`results/summary.txt`)
+2. Bu guncelleme ile eklenen etiketli ornek veri kumesi (`dataset/sample_faces`)
+
+Genel benchmark icin:
 
 | Algoritma | Islenen kare sayisi |
 | --- | ---: |
 | Haar Cascade | 715 |
 | DNN (SSD + ResNet) | 714 |
 
-Bu degerler, sistemin en az bir video veya akis uzerinde test edildigini gostermektedir; ancak veri setinin kesin kaynagi, cesitliligi ve etiket durumu repo icinde ayrintili sekilde belgelenmemistir.
+Bu degerler, sistemin en az bir video veya akis uzerinde test edildigini gostermektedir.
 
-### 4.3 Veri seti acisindan mevcut eksikler
-Akademik bir rapor acisindan asagidaki eksikler tespit edilmistir:
+Ornek etiketli veri kumesi icin:
 
-- veri seti kaynagi acik degil
-- ornek giris goruntuleri yok
-- etiketli ground truth kutulari yok
-- precision, recall ve F1 sonuclari fiilen raporlanmamis
+| Veri kumesi | Goruntu sayisi | Etiket durumu |
+| --- | ---: | --- |
+| `dataset/sample_faces` | 3 | elle etiketlenmis yuz kutulari |
 
-### 4.4 Rapor icin gorsel yer tutucular
-Mevcut depoda gercek ekran goruntuleri bulunmadigi icin rapora gorsel yer tutucular eklenmistir. Bunlar daha sonra gercek ciktilarla degistirilebilir.
+### 4.3 Veri seti icerigi ve tanimi
+`dataset/sample_faces` veri kumesi, uc adet gercek portre gorselinden olusmaktadir. Her goruntu icin bir adet ana yuz kutusu tanimlanmistir. Bu veri kumesi, buyuk capli bir akademik benchmark veri kumesi yerine, projenin etiketli dogruluk altyapisini gostermek ve rapora somut veri/etiket ornegi eklemek amaciyla dahil edilmistir.
 
-**Sekil 1.** Ornek giris goruntusu yer tutucusu  
-![Sekil 1 - Girdi Gorseli](docs/figures/input-placeholder.svg)
+### 4.4 Veri seti acisindan mevcut eksikler
+Akademik bir rapor acisindan halen asagidaki eksikler tespit edilmistir:
 
-**Sekil 2.** Haar Cascade sonucu yer tutucusu  
-![Sekil 2 - Haar Sonucu](docs/figures/output-haar-placeholder.svg)
+- buyuk olcekli benchmark veri kumesi yok
+- etiketli veri miktari sinirli
+- farkli poz ve kalabalik sahneleri temsil eden daha genis bir test seti gerekli
 
-**Sekil 3.** DNN sonucu yer tutucusu  
-![Sekil 3 - DNN Sonucu](docs/figures/output-dnn-placeholder.svg)
+### 4.5 Ornek giris ve cikis gorselleri
+Bu guncelleme ile birlikte gercek ornek giris ve cikis gorselleri proje icine eklenmistir:
 
-**Sekil 4.** Karsilastirmali sonuc/grafik yer tutucusu  
-![Sekil 4 - Karsilastirma](docs/figures/comparison-placeholder.svg)
+- `dataset/sample_faces/images/portrait_01.jpg`
+- `dataset/sample_faces/images/portrait_02.jpg`
+- `dataset/sample_faces/images/portrait_03.jpg`
+- `sample_outputs/haar-portrait_01.jpg`
+- `sample_outputs/dnn-portrait_01.jpg`
+- `sample_outputs/haar-portrait_02.jpg`
+- `sample_outputs/dnn-portrait_02.jpg`
+- `sample_outputs/haar-portrait_03.jpg`
+- `sample_outputs/dnn-portrait_03.jpg`
 
-### 4.5 Bu projeye eklenmesi onerilen veri duzeni
-Akademik bir teslim icin asagidaki yapinin eklenmesi tavsiye edilmektedir:
+Rapor icerisinde gosterim amacli ornekler:
 
-- `sample_inputs/` klasorune 3-5 ornek giris goruntusu
-- `sample_outputs/` klasorune Haar ve DNN ciktilari
-- `dataset/README.md` benzeri bir veri tanim dosyasi
-- etiketli test alt kumesi
+**Sekil 1.** Ornek giris goruntusu  
+![Sekil 1 - Girdi Gorseli](dataset/sample_faces/images/portrait_01.jpg)
+
+**Sekil 2.** Haar Cascade sonucu  
+![Sekil 2 - Haar Sonucu](sample_outputs/haar-portrait_01.jpg)
+
+**Sekil 3.** DNN sonucu  
+![Sekil 3 - DNN Sonucu](sample_outputs/dnn-portrait_01.jpg)
+
+**Sekil 4.** Karsilastirma grafigi  
+![Sekil 4 - Karsilastirma](results/sample_dataset_eval/comparison.png)
+
+### 4.6 Bu projeye eklenmesi onerilen veri duzeni
+Akademik teslimi daha da guclendirmek icin asagidaki genisletmeler tavsiye edilmektedir:
+
+- daha buyuk bir test alt kumesi
+- farkli isik ve poz durumlari
+- coklu yuz ve kalabalik sahneler
+- WIDER FACE veya FDDB tabanli ek deneyler
 
 ---
 
@@ -274,17 +307,38 @@ Raporu desteklemek uzere benchmark ozeti ayrica asagidaki dosyada verilmistir:
 
 - `docs/benchmark_table.md`
 
-### 6.4 Performans grafikleri
+### 6.4 Etiketli dogruluk sonuclari
+Bu guncelleme ile birlikte `dataset/sample_faces` veri kumesi ve `annotations.json` dosyasi kullanilarak etiketli degerlendirme calistirilmistir. Elde edilen sonuclar `results/sample_dataset_eval/evaluation_summary.md` dosyasinda yer almaktadir.
+
+**Tablo 2.** Etiketli ornek veri kumesi uzerinde precision / recall / F1 sonuclari
+
+| Algoritma | Precision | Recall | F1-Score |
+| --- | ---: | ---: | ---: |
+| Haar Cascade | 0.4000 | 0.6667 | 0.5000 |
+| DNN (SSD + ResNet) | 1.0000 | 1.0000 | 1.0000 |
+
+Bu sonuc, kucuk ornek veri kumesinde DNN yonteminin daha kararlı ve temiz tespit verdigini; Haar yonteminin ise ek yanlis pozitifler uretebildigini gostermektedir.
+
+### 6.5 Performans grafikleri
 Kod yapisina gore sistem asagidaki ciktilari uretebilmektedir:
 
 - `comparison.png`
 - `fps_series.png`
 - `raw_metrics.csv`
 - `summary.txt`
+- `evaluation_summary.json`
+- `evaluation_summary.md`
 
-Ancak bu dosyalarin kendileri depoda mevcut degildir. Bu nedenle raporda grafik gorselleri icin yer tutucu kullanilmistir.
+Bu guncelleme ile birlikte asagidaki dosyalar gercek olarak uretilmistir:
 
-### 6.5 Dogruluk metrikleri
+- `results/sample_dataset_eval/comparison.png`
+- `results/sample_dataset_eval/fps_series.png`
+- `results/sample_dataset_eval/raw_metrics.csv`
+- `results/sample_dataset_eval/summary.txt`
+- `results/sample_dataset_eval/evaluation_summary.json`
+- `results/sample_dataset_eval/evaluation_summary.md`
+
+### 6.6 Dogruluk metrikleri
 `core/performance_profiler.py` dosyasinda su metrikleri hesaplayabilecek altyapi mevcuttur:
 
 - IoU
@@ -292,7 +346,7 @@ Ancak bu dosyalarin kendileri depoda mevcut degildir. Bu nedenle raporda grafik 
 - recall
 - F1-score
 
-Bununla birlikte, etiketli veri bulunmadigindan bu metrikler mevcut deney sonuclarinda kullanilmamistir.
+Bu altyapi artik CLI benchmark akisinda aktif olarak kullanilmaktadir. `--gt` argumani verildiginde sistem, her goruntu icin ground-truth kutulari okuyup precision, recall ve F1 degerlerini hesaplamaktadir.
 
 ---
 
@@ -311,27 +365,27 @@ Mevcut proje su acilardan gucludur:
 ### 7.2 Zayif yonler
 Mevcut proje su alanlarda gelistirilmeye aciktir:
 
-1. Belgelenmis sabit veri setinin bulunmamasi
-2. Gercek ornek cikti gorsellerinin eksikligi
-3. Etiketli dogruluk degerlendirmesinin olmayisi
-4. Sadece iki yuz tespit yontemi ile sinirli olmasi
-5. Sunum/tez teslimi icin gerekli gorsel ve tablo setinin tam olmamasi
+1. Etiketli veri kumesi halen oldukca kucuktur
+2. Genis olcekli benchmark sonuclari henuz etiketli veri ile desteklenmemistir
+3. Sadece iki yuz tespit yontemi ile sinirli kalinmistir
+4. Video-seviye dogruluk raporu henuz eklenmemistir
+5. Daha cesitli sahne kosullarina ihtiyac vardir
 
 ### 7.3 Akademik acidan degerlendirme
-Proje, ders veya bitirme projesi seviyesinde teknik olarak yeterli bir temel sunmaktadir. Ancak tez veya akademik rapor seviyesinde daha guclu bir sunum icin asagidaki unsurlarin eklenmesi onemlidir:
+Proje, ders veya bitirme projesi seviyesinde teknik olarak yeterli bir temel sunmaktadir. Bu guncelleme ile birlikte veri seti tanimi, ornek giris/cikis gorselleri ve etiketli dogruluk sonuclari eklenerek raporun akademik niteligi belirgin bicimde guclendirilmistir. Bununla birlikte tez seviyesinde daha guclu bir sunum icin asagidaki unsurlarin genisletilmesi onemlidir:
 
-- veri seti tanimi
-- deney duzeni
-- tekrarlanabilir benchmark kosullari
-- gercek gorsel sonuc ornekleri
-- dogruluk metrikleri
+- daha buyuk veri seti tanimi
+- tekrar edilebilir deney protokolu
+- daha fazla gorsel sonuc ornegi
+- kalabalik sahne testleri
+- parametre duyarllik analizi
 
 ---
 
 ## 8. Sonuc ve Gelecek Calismalar
 
 ### 8.1 Sonuc
-Bu calismada incelenen yuz tespit sistemi, klasik ve derin ogrenme tabanli yaklasimlari ayni uygulama ortaminda birlestirerek hem pratik kullanim hem de karsilastirmali analiz acisindan faydali bir altyapi sunmaktadir. Mevcut benchmark sonuclarina gore Haar Cascade hiz acisindan, DNN ise tespit yogunlugu acisindan daha avantajli gorunmektedir.
+Bu calismada incelenen yuz tespit sistemi, klasik ve derin ogrenme tabanli yaklasimlari ayni uygulama ortaminda birlestirerek hem pratik kullanim hem de karsilastirmali analiz acisindan faydali bir altyapi sunmaktadir. Mevcut benchmark sonuclarina gore genel onceki deneylerde Haar Cascade hiz acisindan, DNN ise tespit yogunlugu acisindan daha avantajli gorunmektedir. Buna ek olarak bu guncellemede eklenen etiketli ornek veri kumesi uzerinde DNN yontemi precision=1.0, recall=1.0 ve F1=1.0 degerleri uretirken, Haar Cascade precision=0.4, recall=0.6667 ve F1=0.5 sonucunu vermistir. Bu da kucuk etiketli ornek veri kumesinde DNN tabanli yaklasimin daha guvenilir davrandigini gostermektedir.
 
 ### 8.2 Gelecek calismalar
 Sistemin gelistirilmesi icin asagidaki oneriler sunulabilir:
@@ -414,12 +468,15 @@ python3 main.py --cli --mode benchmark --source images/ --algo both
 ```
 
 ### Ek C. Raporu guclendirmek icin eklenmis dosyalar
+- `dataset/sample_faces/README.md`
+- `dataset/sample_faces/images/`
+- `dataset/sample_faces/labels/annotations.json`
+- `sample_outputs/`
+- `results/sample_dataset_eval/`
 - `docs/benchmark_table.md`
 - `docs/figures/`
-- `sample_inputs/README.md`
-- `sample_outputs/README.md`
 
 ---
 
 ## Genel Degerlendirme
-Bu rapor, projenin mevcut teknik yapisini akademik sunuma daha uygun hale getirmek amaciyla yeniden duzenlenmistir. Mevcut durumda sistem, hem uygulama hem de benchmark bakimindan anlamli bir temel sunmaktadir. Bununla birlikte, gercek gorseller, veri seti tanimi ve etiketli dogruluk sonuclari eklendiginde calisma cok daha guclu bir tez veya proje raporu niteligine kavusacaktir.
+Bu rapor, projenin mevcut teknik yapisini akademik sunuma daha uygun hale getirmek amaciyla yeniden duzenlenmistir. Guncel durumda sistem; gercek ornek girdi gorselleri, anotasyonlu cikti gorselleri, veri seti tanimi, etiketli ground-truth kutulari, precision/recall/F1 sonuclari ve otomatik acilan karsilastirma grafigi ile onceki surume gore belirgin bicimde daha tamamlanmis bir proje raporu niteligine ulasmistir. Bir sonraki mantikli asama, bu altyapiyi daha buyuk ve daha cesitli bir veri seti ile genisletmek olacaktir.

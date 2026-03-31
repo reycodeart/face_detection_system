@@ -1,0 +1,40 @@
+{
+  "images": [
+    {
+      "file_name": "portrait_01.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [690, 760, 640, 860],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg"
+    },
+    {
+      "file_name": "portrait_02.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [500, 385, 465, 565],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg"
+    },
+    {
+      "file_name": "portrait_03.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [112, 58, 64, 96],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg"
+    }
+  ]
+}

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import json
 import os
 import sys
 
@@ -59,8 +60,12 @@ def run_cli(args: argparse.Namespace) -> None:
     from core.haar_detector       import HaarDetector
     from core.dnn_detector        import DNNDetector
     from core.performance_profiler import PerformanceProfiler
-    from core.detector_base       import DetectorBase
     from utils.export_utils       import export_summary_txt
+    from utils.evaluation_utils   import (
+        export_evaluation_json,
+        export_evaluation_markdown,
+        load_ground_truth_map,
+    )
 
     # Dedektörleri oluştur
     detectors = []
@@ -83,6 +88,25 @@ def run_cli(args: argparse.Namespace) -> None:
         for det in detectors:
             result = det.detect(frame, idx)
             profiler.record(result)
+            color = (0, 220, 80) if "Haar" in result.algorithm_name else (0, 140, 255)
+            output = det.draw_results(output, result, color=color)
+        return output
+
+    def process_frame_with_gt(
+        frame: np.ndarray,
+        idx: int,
+        ground_truth: list[tuple[int, int, int, int]],
+    ) -> np.ndarray:
+        output = frame.copy()
+        for det in detectors:
+            result = det.detect(frame, idx)
+            profiler.record(result)
+            profiler.record_gt_match(
+                result.algorithm_name,
+                result.bounding_boxes,
+                ground_truth,
+                iou_thr=args.iou_thr,
+            )
             color = (0, 220, 80) if "Haar" in result.algorithm_name else (0, 140, 255)
             output = det.draw_results(output, result, color=color)
         return output
@@ -121,11 +145,16 @@ def run_cli(args: argparse.Namespace) -> None:
             paths.extend(glob.glob(os.path.join(args.source, ext)))
         paths.sort()
         print(f"Benchmark: {len(paths)} görüntü")
+        gt_map = load_ground_truth_map(args.gt) if args.gt else None
         for i, p in enumerate(paths):
             frame = cv2.imread(p)
             if frame is None:
                 continue
-            process_frame(frame, i)
+            if gt_map is None:
+                process_frame(frame, i)
+            else:
+                key = os.path.basename(p)
+                process_frame_with_gt(frame, i, gt_map.get(key, []))
         print("Tamamlandı.")
 
     # Rapor ve grafik
@@ -136,6 +165,15 @@ def run_cli(args: argparse.Namespace) -> None:
         profiler.plot_fps_series(os.path.join(args.output, "fps_series.png"))
         export_summary_txt(stats, os.path.join(args.output, "summary.txt"))
         profiler.export_csv(os.path.join(args.output, "raw_metrics.csv"))
+        if args.gt:
+            export_evaluation_json(
+                stats,
+                os.path.join(args.output, "evaluation_summary.json"),
+            )
+            export_evaluation_markdown(
+                stats,
+                os.path.join(args.output, "evaluation_summary.md"),
+            )
     except Exception as e:
         print(f"[Uyarı] Rapor oluşturulamadı: {e}")
 
@@ -175,6 +213,10 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dnn_conf",   type=float, default=0.5)
     p.add_argument("--haar_scale", type=float, default=1.1)
     p.add_argument("--haar_neigh", type=int,   default=5)
+    p.add_argument("--gt",         default=None,
+                   help="Benchmark modunda kullanılacak ground truth JSON dosyası.")
+    p.add_argument("--iou_thr",    type=float, default=0.5,
+                   help="Ground truth eşleştirme için IoU eşiği.")
     return p
 
 

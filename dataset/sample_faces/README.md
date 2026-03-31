@@ -1,55 +1,67 @@
- # Sample Faces Dataset
+# Sample Faces Dataset
 
- Bu klasor, proje icin eklenmis kucuk bir ornek veri setini icerir.
+Bu klasor, proje icin eklenmis temel gercek portre veri setini icerir.
 
- ## Amac
- Bu veri seti su ihtiyaclari karsilamak icin eklenmistir:
- - gercek ornek goruntuler sunmak
- - veri seti tanimini rapora dahil etmek
- - etiketli dogruluk degerlendirmesi yapmak
- - Haar Cascade ve DNN yontemlerini ayni veri uzerinde karsilastirmak
+## Amac
+Bu temel veri seti su ihtiyaclari karsilamak icin eklenmistir:
+- gercek ornek goruntuler sunmak
+- veri seti tanimini rapora dahil etmek
+- etiketli dogruluk degerlendirmesi icin referans set saglamak
+- daha buyuk artırılmış veri setinin uretiminde kaynak olmak
 
- ## Klasor yapisi
- - `images/`: ornek giris goruntuleri
- - `labels/`: her goruntu icin bounding box etiketleri
+## Klasor yapisi
+- `images/`: 3 adet temel portre goruntusu
+- `labels/annotations.json`: tum goruntuler icin bounding box etiketleri
 
- ## Etiket formati
- Her JSON dosyasi su yapidadir:
+## Etiket formati
+Etiket dosyasi tek bir JSON dosyasidir ve asagidaki yapidadir:
 
- ```json
- {
-   "image": "portrait_01.jpg",
-   "source": "kaynak baglantisi veya aciklama",
-   "license": "lisans bilgisi",
-   "boxes": [
-     [x, y, w, h]
-   ]
- }
- ```
+```json
+{
+  "images": [
+    {
+      "file_name": "portrait_01.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        { "bbox": [690, 760, 640, 860], "label": "face" }
+      ],
+      "source": "kaynak baglantisi"
+    }
+  ]
+}
+```
 
- Kutular `(x, y, w, h)` formatindadir.
+Kutular `(x, y, w, h)` formatindadir.
 
- ## Veri seti icerigi
- Veri setinde su anda 3 adet portre goruntusu bulunmaktadir:
- - `portrait_01.jpg`
- - `portrait_02.jpg`
- - `portrait_03.jpg`
+## Veri seti icerigi
+Bu klasorde 3 adet temel portre goruntusu bulunmaktadir:
+- `portrait_01.jpg`
+- `portrait_02.jpg`
+- `portrait_03.jpg`
 
- Her goruntu icin tek bir ana yuz kutusu etiketlenmistir.
+Her goruntu icin tek bir ana yuz kutusu etiketlenmistir.
 
- ## Kaynak ve lisans
- Bu klasorde bulunan goruntuler, Wikimedia Commons uzerinden indirilen acik kullanimli portre ornekleridir. Her goruntuye ait kaynak bilgisi ilgili JSON etiket dosyasinda ayrica belirtilmistir.
+## Genisletilmis veri seti
+Bu temel veri setinden otomatik veri artırma ile uretilen daha buyuk etiketli benchmark seti:
 
- ## Ornek calistirma
- ```bash
- python3 main.py --cli --mode benchmark --source dataset/sample_faces/images --labels dataset/sample_faces/labels --algo both --output results/sample_eval
- ```
+- `dataset/sample_faces_augmented/images/`
+- `dataset/sample_faces_augmented/labels/annotations.json`
 
- Bu komut sonunda:
- - `comparison.png`
- - `fps_series.png`
- - `summary.txt`
- - `raw_metrics.csv`
- - `evaluation_summary.md`
+Bu genisletilmis veri seti toplam **51** goruntu icermektedir.
 
- dosyalari uretilir.
+## Kaynak ve lisans
+Bu klasorde bulunan goruntuler, Wikimedia Commons uzerinden indirilen acik kullanimli portre ornekleridir. Her goruntuye ait kaynak bilgisi JSON etiket dosyasinda ayrica belirtilmistir.
+
+## Ornek calistirma
+Temel veri seti:
+
+```bash
+python3 main.py --cli --mode benchmark --source dataset/sample_faces/images --gt dataset/sample_faces/labels/annotations.json --algo both --output results/sample_dataset_eval
+```
+
+Genisletilmis veri seti:
+
+```bash
+python3 main.py --cli --mode benchmark --source dataset/sample_faces_augmented/images --gt dataset/sample_faces_augmented/labels/annotations.json --algo both --output results/sample_dataset_eval_augmented
+```

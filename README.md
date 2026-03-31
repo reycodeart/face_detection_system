@@ -55,7 +55,12 @@ face_detection_system/
 │       ├── algorithm_selector.py
 │       └── threshold_slider.py
 ├── dataset/
-│   └── sample_faces/
+│   ├── sample_faces/
+│   │   ├── images/
+│   │   ├── labels/
+│   │   │   └── annotations.json
+│   │   └── README.md
+│   └── sample_faces_augmented/
 │       ├── images/
 │       ├── labels/
 │       │   └── annotations.json
@@ -64,7 +69,14 @@ face_detection_system/
 │   └── deploy.prototxt
 ├── results/
 │   ├── summary.txt
-│   └── sample_dataset_eval/
+│   ├── sample_dataset_eval/
+│   │   ├── comparison.png
+│   │   ├── evaluation_summary.json
+│   │   ├── evaluation_summary.md
+│   │   ├── fps_series.png
+│   │   ├── raw_metrics.csv
+│   │   └── summary.txt
+│   └── sample_dataset_eval_augmented/
 │       ├── comparison.png
 │       ├── evaluation_summary.json
 │       ├── evaluation_summary.md
@@ -174,10 +186,10 @@ python3 main.py --cli --mode benchmark --source images/ --algo both
 #### Benchmark mode with labeled evaluation
 ```bash
 python3 main.py --cli --mode benchmark \
-  --source dataset/sample_faces/images \
-  --gt dataset/sample_faces/labels/annotations.json \
+  --source dataset/sample_faces_augmented/images \
+  --gt dataset/sample_faces_augmented/labels/annotations.json \
   --algo both \
-  --output results/sample_dataset_eval
+  --output results/sample_dataset_eval_augmented
 ```
 
 ### 5.3 CLI parameters
@@ -224,7 +236,8 @@ For a more presentation-friendly version, see:
 ### Main documents
 - `PROJE_RAPORU.md`: academic style project report in Turkish
 - `docs/benchmark_table.md`: benchmark-focused summary table
-- `dataset/sample_faces/README.md`: sample dataset definition and labeling notes
+- `dataset/sample_faces/README.md`: base sample dataset definition and labeling notes
+- `dataset/sample_faces_augmented/README.md`: 51-image augmented labeled dataset definition
 - `sample_inputs/README.md`: sample input asset guide
 - `sample_outputs/README.md`: sample output asset guide
 
@@ -232,7 +245,7 @@ For a more presentation-friendly version, see:
 If the project will be submitted as a course or thesis-style project, the following order is recommended:
 1. Use `README.md` for repository navigation and setup.
 2. Use `PROJE_RAPORU.md` as the main project report.
-3. Use the included `dataset/sample_faces/` set for a reproducible labeled evaluation.
+3. Use the included `dataset/sample_faces_augmented/` set for a reproducible labeled evaluation.
 4. Replace placeholder images in `docs/figures/` with your own screenshots if needed.
 5. Extend `sample_inputs/` and `sample_outputs/` with more scenarios.
 
@@ -240,31 +253,30 @@ If the project will be submitted as a course or thesis-style project, the follow
 
 ## 8. Labeled Evaluation Dataset
 
-The repository now includes a small real sample dataset with annotations:
+The repository now includes two related labeled datasets:
 
-- `dataset/sample_faces/images/`
-- `dataset/sample_faces/labels/annotations.json`
-- `dataset/sample_faces/README.md`
+- `dataset/sample_faces/`: 3 real base portrait images with manual face annotations
+- `dataset/sample_faces_augmented/`: 51 labeled images generated from the base set using controlled augmentations
 
-This dataset contains three real portrait images with manually defined face bounding boxes.
+The augmented set is the recommended evaluation dataset for reporting because it provides a larger and more stable benchmark than the original 3-image base set.
 
 ### Labeled evaluation results
 
-The benchmark on this labeled dataset produced the following results:
+The benchmark on the 51-image labeled augmented dataset produced the following results:
 
 | Algorithm | Precision | Recall | F1-Score |
 | --- | ---: | ---: | ---: |
-| Haar Cascade | 0.4000 | 0.6667 | 0.5000 |
+| Haar Cascade | 0.2846 | 0.6863 | 0.4023 |
 | DNN (SSD + ResNet) | 1.0000 | 1.0000 | 1.0000 |
 
 ### Output files produced by evaluation
 
-- `results/sample_dataset_eval/summary.txt`
-- `results/sample_dataset_eval/evaluation_summary.md`
-- `results/sample_dataset_eval/evaluation_summary.json`
-- `results/sample_dataset_eval/comparison.png`
-- `results/sample_dataset_eval/fps_series.png`
-- `results/sample_dataset_eval/raw_metrics.csv`
+- `results/sample_dataset_eval_augmented/summary.txt`
+- `results/sample_dataset_eval_augmented/evaluation_summary.md`
+- `results/sample_dataset_eval_augmented/evaluation_summary.json`
+- `results/sample_dataset_eval_augmented/comparison.png`
+- `results/sample_dataset_eval_augmented/fps_series.png`
+- `results/sample_dataset_eval_augmented/raw_metrics.csv`
 
 ---
 

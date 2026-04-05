@@ -1,4 +1,4 @@
-# Etiketli Dogruluk Sonuclari
+# Etiketli Doğruluk Sonuçları
 
 | Algoritma | Precision | Recall | F1-Score |
 | --- | ---: | ---: | ---: |

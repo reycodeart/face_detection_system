@@ -1,23 +1,24 @@
 # Sample Faces Augmented Dataset
 
-Bu klasor, `dataset/sample_faces` icindeki 3 temel gercek portre goruntusunden uretilmis, **51 goruntuluk etiketli** genisletilmis veri kumesini icerir.
+Bu klasör, `dataset/sample_faces` içindeki 3 temel gerçek portre görüntüsünden üretilmiş, **51 görüntülük etiketli** genişletilmiş veri kümesini içerir.
 
-## Amac
-- etiketli veri miktarini artirmak
-- benchmark sonucunu daha anlamli hale getirmek
-- ayni temel goruntuler uzerinde kontrollu veri arttirma (augmentation) uygulamak
-- precision / recall / F1 degerlerini daha genis bir test seti uzerinde raporlamak
+## Amaç
+- etiketli veri miktarını artırmak
+- benchmark sonucunu daha anlamlı hâle getirmek
+- aynı temel görüntüler üzerinde kontrollü veri artırma uygulamak
+- precision / recall / F1 değerlerini daha geniş bir test seti üzerinde raporlamak
 
-## Klasor yapisi
-- `images/`: arttirilmis goruntuler
-- `labels/annotations.json`: tum goruntuler icin ground-truth kutular
+## Klasör yapısı
+- `images/`: artırılmış görüntüler
+- `labels/annotations.json`: tüm görüntüler için ground-truth kutular
 
-## Veri miktari
-- Temel goruntu sayisi: 3
-- Uretilen toplam etiketli goruntu sayisi: 51
+## Veri miktarı
+- temel görüntü sayısı: 3
+- üretilen toplam etiketli görüntü sayısı: 51
 
-## Uygulanan veri arttirma turleri
-Her temel goruntu icin asagidaki kontrollu donusumler uygulanmistir:
+## Uygulanan veri artırma türleri
+Her temel görüntü için aşağıdaki kontrollü dönüşümler uygulanmıştır:
+
 - orijinal
 - bright
 - dark
@@ -37,9 +38,9 @@ Her temel goruntu icin asagidaki kontrollu donusumler uygulanmistir:
 - cool
 
 ## Etiketler
-Tum kutular `(x, y, w, h)` formatinda tutulmustur. Donusumler sirasinda kutular da ayni geometrik donusume uygun sekilde yeniden hesaplanmistir.
+Tüm kutular `(x, y, w, h)` formatında tutulmuştur. Dönüşümler sırasında kutular da aynı geometrik dönüşüme uygun şekilde yeniden hesaplanmıştır.
 
-## Ornek calistirma
+## Örnek çalıştırma
 ```bash
 python3 main.py --cli --mode benchmark \
   --source dataset/sample_faces_augmented/images \
@@ -48,12 +49,12 @@ python3 main.py --cli --mode benchmark \
   --output results/sample_dataset_eval_augmented
 ```
 
-## Uretilen ciktilar
-Bu komut sonrasinda asagidaki dosyalar olusur:
+## Üretilen çıktılar
+Bu komut sonrasında aşağıdaki dosyalar oluşur:
+
 - `comparison.png`
 - `fps_series.png`
 - `summary.txt`
 - `raw_metrics.csv`
 - `evaluation_summary.md`
 - `evaluation_summary.json`
-

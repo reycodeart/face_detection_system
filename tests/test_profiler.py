@@ -11,6 +11,11 @@ import time
 import pytest
 from core.performance_profiler import PerformanceProfiler, compute_iou
 from core.result_model         import DetectionResult
+from utils.evaluation_utils    import (
+    export_evaluation_markdown,
+    export_evaluation_json,
+    load_ground_truth_map,
+)
 
 
 def make_result(algo="Haar Cascade", faces=2, time_ms=20.0, idx=0):
@@ -84,3 +89,42 @@ class TestPerformanceProfiler:
         p.record(make_result("DNN (SSD+ResNet)", idx=0))
         stats = p.get_statistics()
         assert len(stats) == 2
+
+
+class TestEvaluationUtils:
+
+    def test_load_ground_truth_map(self, tmp_path):
+        ann = tmp_path / "annotations.json"
+        ann.write_text(
+            """
+{
+  "images": [
+    {
+      "file_name": "sample.jpg",
+      "faces": [{"bbox": [10, 20, 30, 40]}]
+    }
+  ]
+}
+""".strip(),
+            encoding="utf-8",
+        )
+
+        gt_map = load_ground_truth_map(str(ann))
+        assert gt_map["sample.jpg"] == [(10, 20, 30, 40)]
+
+    def test_export_evaluation_reports(self, tmp_path):
+        p = PerformanceProfiler()
+        p.record(make_result("DNN (SSD+ResNet)", idx=0))
+        p.record_gt_match(
+            "DNN (SSD+ResNet)",
+            predicted=[(10, 10, 50, 50)],
+            ground_truth=[(10, 10, 50, 50)],
+            iou_thr=0.5,
+        )
+        stats = p.get_statistics()
+
+        md_path = export_evaluation_markdown(stats, str(tmp_path / "eval.md"))
+        json_path = export_evaluation_json(stats, str(tmp_path / "eval.json"))
+
+        assert os.path.exists(md_path)
+        assert os.path.exists(json_path)

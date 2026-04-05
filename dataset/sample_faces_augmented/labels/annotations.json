@@ -1,0 +1,973 @@
+{
+  "images": [
+    {
+      "file_name": "portrait_01_orig.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            690,
+            760,
+            640,
+            860
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "orig"
+    },
+    {
+      "file_name": "portrait_01_bright.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            690,
+            760,
+            640,
+            860
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "bright"
+    },
+    {
+      "file_name": "portrait_01_dark.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            690,
+            760,
+            640,
+            860
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "dark"
+    },
+    {
+      "file_name": "portrait_01_high_contrast.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            690,
+            760,
+            640,
+            860
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "high_contrast"
+    },
+    {
+      "file_name": "portrait_01_soft.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            690,
+            760,
+            640,
+            860
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "soft"
+    },
+    {
+      "file_name": "portrait_01_rot_m6.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            679,
+            727,
+            726,
+            922
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "rot_m6"
+    },
+    {
+      "file_name": "portrait_01_rot_p6.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            615,
+            734,
+            726,
+            922
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "rot_p6"
+    },
+    {
+      "file_name": "portrait_01_rot_m10.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            675,
+            710,
+            780,
+            958
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "rot_m10"
+    },
+    {
+      "file_name": "portrait_01_rot_p10.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            567,
+            722,
+            780,
+            958
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "rot_p10"
+    },
+    {
+      "file_name": "portrait_01_zoom_in.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            745,
+            821,
+            691,
+            929
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "zoom_in"
+    },
+    {
+      "file_name": "portrait_01_zoom_out.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            719,
+            819,
+            589,
+            791
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "zoom_out"
+    },
+    {
+      "file_name": "portrait_01_dark_soft.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            690,
+            760,
+            640,
+            860
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "dark_soft"
+    },
+    {
+      "file_name": "portrait_01_bright_rot.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            639,
+            742,
+            698,
+            903
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "bright_rot"
+    },
+    {
+      "file_name": "portrait_01_contrast_rot.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            682,
+            737,
+            698,
+            903
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "contrast_rot"
+    },
+    {
+      "file_name": "portrait_01_zoom_dark.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            724,
+            798,
+            672,
+            903
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "zoom_dark"
+    },
+    {
+      "file_name": "portrait_01_zoom_bright.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            708,
+            797,
+            608,
+            817
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "zoom_bright"
+    },
+    {
+      "file_name": "portrait_01_rot_soft.jpg",
+      "width": 2089,
+      "height": 3000,
+      "faces": [
+        {
+          "bbox": [
+            590,
+            727,
+            753,
+            941
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "derived_from": "portrait_01.jpg",
+      "augmentation": "rot_soft"
+    },
+    {
+      "file_name": "portrait_02_orig.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            500,
+            385,
+            465,
+            565
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "orig"
+    },
+    {
+      "file_name": "portrait_02_bright.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            500,
+            385,
+            465,
+            565
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "bright"
+    },
+    {
+      "file_name": "portrait_02_dark.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            500,
+            385,
+            465,
+            565
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "dark"
+    },
+    {
+      "file_name": "portrait_02_high_contrast.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            500,
+            385,
+            465,
+            565
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "high_contrast"
+    },
+    {
+      "file_name": "portrait_02_soft.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            500,
+            385,
+            465,
+            565
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "soft"
+    },
+    {
+      "file_name": "portrait_02_rot_m6.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            493,
+            368,
+            522,
+            611
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "rot_m6"
+    },
+    {
+      "file_name": "portrait_02_rot_p6.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            450,
+            359,
+            522,
+            611
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "rot_p6"
+    },
+    {
+      "file_name": "portrait_02_rot_m10.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            489,
+            360,
+            556,
+            637
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "rot_m10"
+    },
+    {
+      "file_name": "portrait_02_rot_p10.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            419,
+            344,
+            556,
+            637
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "rot_p10"
+    },
+    {
+      "file_name": "portrait_02_zoom_in.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            540,
+            416,
+            502,
+            610
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "zoom_in"
+    },
+    {
+      "file_name": "portrait_02_zoom_out.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            515,
+            424,
+            428,
+            520
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "zoom_out"
+    },
+    {
+      "file_name": "portrait_02_dark_soft.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            500,
+            385,
+            465,
+            565
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "dark_soft"
+    },
+    {
+      "file_name": "portrait_02_bright_rot.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            467,
+            367,
+            503,
+            596
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "bright_rot"
+    },
+    {
+      "file_name": "portrait_02_contrast_rot.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            495,
+            373,
+            503,
+            596
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "contrast_rot"
+    },
+    {
+      "file_name": "portrait_02_zoom_dark.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            525,
+            404,
+            488,
+            593
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "zoom_dark"
+    },
+    {
+      "file_name": "portrait_02_zoom_bright.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            509,
+            410,
+            442,
+            537
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "zoom_bright"
+    },
+    {
+      "file_name": "portrait_02_rot_soft.jpg",
+      "width": 1377,
+      "height": 1741,
+      "faces": [
+        {
+          "bbox": [
+            434,
+            351,
+            539,
+            624
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:John_Brown_portrait,_1859-face_crop.jpg",
+      "derived_from": "portrait_02.jpg",
+      "augmentation": "rot_soft"
+    },
+    {
+      "file_name": "portrait_03_orig.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            112,
+            58,
+            64,
+            96
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "orig"
+    },
+    {
+      "file_name": "portrait_03_bright.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            112,
+            58,
+            64,
+            96
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "bright"
+    },
+    {
+      "file_name": "portrait_03_dark.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            112,
+            58,
+            64,
+            96
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "dark"
+    },
+    {
+      "file_name": "portrait_03_high_contrast.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            112,
+            58,
+            64,
+            96
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "high_contrast"
+    },
+    {
+      "file_name": "portrait_03_soft.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            112,
+            58,
+            64,
+            96
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "soft"
+    },
+    {
+      "file_name": "portrait_03_rot_m6.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            114,
+            56,
+            74,
+            102
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "rot_m6"
+    },
+    {
+      "file_name": "portrait_03_rot_p6.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            100,
+            55,
+            74,
+            102
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "rot_p6"
+    },
+    {
+      "file_name": "portrait_03_rot_m10.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            115,
+            55,
+            80,
+            106
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "rot_m10"
+    },
+    {
+      "file_name": "portrait_03_rot_p10.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            93,
+            53,
+            80,
+            106
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "rot_p10"
+    },
+    {
+      "file_name": "portrait_03_zoom_in.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            121,
+            63,
+            69,
+            104
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "zoom_in"
+    },
+    {
+      "file_name": "portrait_03_zoom_out.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            114,
+            67,
+            59,
+            88
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "zoom_out"
+    },
+    {
+      "file_name": "portrait_03_dark_soft.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            112,
+            58,
+            64,
+            96
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "dark_soft"
+    },
+    {
+      "file_name": "portrait_03_bright_rot.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            104,
+            56,
+            71,
+            100
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "bright_rot"
+    },
+    {
+      "file_name": "portrait_03_contrast_rot.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            113,
+            56,
+            71,
+            100
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "contrast_rot"
+    },
+    {
+      "file_name": "portrait_03_zoom_dark.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            118,
+            61,
+            67,
+            101
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "zoom_dark"
+    },
+    {
+      "file_name": "portrait_03_zoom_bright.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            113,
+            64,
+            61,
+            91
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "zoom_bright"
+    },
+    {
+      "file_name": "portrait_03_rot_soft.jpg",
+      "width": 275,
+      "height": 342,
+      "faces": [
+        {
+          "bbox": [
+            97,
+            54,
+            77,
+            104
+          ],
+          "label": "face"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Garfield_portrait.jpg",
+      "derived_from": "portrait_03.jpg",
+      "augmentation": "rot_soft"
+    }
+  ]
+}

@@ -110,6 +110,7 @@ class AppWindow(tk.Tk):
         self._profiler     = PerformanceProfiler(fps_window=30)
         self._fidx         = 0        # frame sayaci
         self._results: List[DetectionResult] = []
+        self._auto_chart_pending = False
 
         # ── GUI ────────────────────────────────────────────────────────
         self._build_ui()
@@ -265,6 +266,7 @@ class AppWindow(tk.Tk):
             self._last_output = output
             self._canvas.render_frame(output)
             self._update_metrics()
+            self._export_reports_and_show_chart()
             self._status("Fotograf analizi tamamlandi.")
 
         elif self._mode == "video":
@@ -279,6 +281,7 @@ class AppWindow(tk.Tk):
             self._mode_ind("● VIDEO OYNUYOR", AMBER)
             self._status(f"Video isleniyor: {self._video_path}")
             self._stop_evt.clear()
+            self._auto_chart_pending = True
             dets = self._make_detectors()
             self._worker = threading.Thread(
                 target=self._run_video, args=(self._video_path, dets),
@@ -295,6 +298,7 @@ class AppWindow(tk.Tk):
             self._mode_ind("● WEBCAM", GREEN)
             self._status("Webcam akisi baslatildi.")
             self._stop_evt.clear()
+            self._auto_chart_pending = True
             dets = self._make_detectors()
             self._worker = threading.Thread(
                 target=self._run_webcam, args=(dets,),
@@ -307,6 +311,7 @@ class AppWindow(tk.Tk):
 
     def _stop(self):
         self._stop_workers()
+        self._auto_chart_pending = False
         self._mode_ind("● DURDURULDU", RED)
         self._status("Durduruldu.")
 
@@ -320,6 +325,7 @@ class AppWindow(tk.Tk):
         self._profiler.reset()
         self._results.clear()
         self._fidx = 0
+        self._auto_chart_pending = False
         self._canvas.show_placeholder()
         self._metrics.reset_all()
         self._ctrl.set_src_label("Kaynak secilmedi")
@@ -417,6 +423,9 @@ class AppWindow(tk.Tk):
             # Worker bitti
             self._ctrl.set_running(False)
             self._mode_ind("● HAZIR", GREEN)
+            if self._auto_chart_pending:
+                self._auto_chart_pending = False
+                self._export_reports_and_show_chart()
             self._status("Isleme tamamlandi.")
             return
 
@@ -455,19 +464,31 @@ class AppWindow(tk.Tk):
     # GRAFIK & KAYDET
     # ──────────────────────────────────────────────────────────────────
 
+    def _export_reports(self):
+        stats = self._profiler.get_statistics()
+        if not stats:
+            raise RuntimeError("Rapor için veri yok.")
+        os.makedirs("results", exist_ok=True)
+        comparison_path = self._profiler.plot_comparison("results/comparison.png")
+        self._profiler.plot_fps_series("results/fps_series.png")
+        export_summary_txt(stats, "results/summary.txt")
+        self._profiler.export_csv("results/raw_metrics.csv")
+        return comparison_path
+
+    def _export_reports_and_show_chart(self):
+        try:
+            path = self._export_reports()
+        except Exception as e:
+            messagebox.showerror("Grafik Hatasi", str(e))
+            return
+        self._show_image_popup(path, "Performans Karsilastirma Grafigi")
+
     def _show_chart(self):
         stats = self._profiler.get_statistics()
         if not stats:
             messagebox.showinfo("Bilgi", "Henuz veri yok.\nOnce bir kaynak analiz edin.")
             return
-        os.makedirs("results", exist_ok=True)
-        try:
-            path = self._profiler.plot_comparison("results/comparison.png")
-            export_summary_txt(stats, "results/summary.txt")
-        except Exception as e:
-            messagebox.showerror("Grafik Hatasi", str(e))
-            return
-        self._show_image_popup(path, "Performans Karsilastirma Grafigi")
+        self._export_reports_and_show_chart()
 
     def _save(self):
         if self._last_output is None:
